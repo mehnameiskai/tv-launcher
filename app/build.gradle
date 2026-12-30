@@ -1,0 +1,18 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'com.kai.tvlauncher'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.kai.tvlauncher'
+        minSdk 23
+        targetSdk 34
+        def run = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+        versionCode run
+        versionName "0.1.${run}"
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
